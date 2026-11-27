@@ -19,9 +19,9 @@ class Navbar extends Component {
     render() {
         const {
             logo,
-            logoUrl,
-            darkLogoUrl,
-            appearance,
+            logoLightUrl,
+            logoDarkUrl,
+            logoAppearance,
             siteUrl,
             siteTitle,
             menu,
@@ -43,7 +43,7 @@ class Navbar extends Component {
             if (logo.text) {
                 navbarLogo = logo.text;
             } else {
-                navbarLogo = <Logo src={logoUrl} darkSrc={darkLogoUrl} appearance={appearance} alt={siteTitle} />;
+                navbarLogo = <Logo src={logoLightUrl} darkSrc={logoDarkUrl} appearance={logoAppearance} alt={siteTitle} />;
             }
         } else {
             navbarLogo = siteTitle;
@@ -83,6 +83,13 @@ class Navbar extends Component {
                         })}
                     </div> : null}
                     <div class="navbar-end">
+                        {showToc ? <a class="navbar-item is-hidden-tablet catalogue" title={tocTitle} href="javascript:;">
+                            <i class="fas fa-list-ul"></i>
+                            <span>&nbsp;&nbsp;目录</span>
+                        </a> : null}
+                        <a class="navbar-item night" id="night-nav" title="Night Mode" href="javascript:;">
+                            <i class="fas fa-moon" id="night-icon"></i>
+                        </a>
                         {Object.keys(links).length ? <Fragment>
                             {Object.keys(links).map(name => {
                                 const link = links[name];
@@ -91,15 +98,12 @@ class Navbar extends Component {
                                 </a>;
                             })}
                         </Fragment> : null}
-                        {showToc ? <button type="button" class="navbar-item is-hidden-tablet catalogue" title={tocTitle} aria-label={tocTitle}>
-                            <i class="fas fa-list-ul" aria-hidden="true"></i>
-                        </button> : null}
                         {showAppearanceToggle ? <button type="button" class="navbar-item appearance-toggle" title={appearanceTitle} aria-label={appearanceTitle} aria-pressed="false">
                             <i class="fas fa-adjust" aria-hidden="true"></i>
                         </button> : null}
-                        {showSearch ? <button type="button" class="navbar-item search" title={searchTitle} aria-label={searchTitle}>
-                            <i class="fas fa-search" aria-hidden="true"></i>
-                        </button> : null}
+                        {showSearch ? <a class="navbar-item search" title={searchTitle} href="javascript:;">
+                            <i class="fas fa-search"></i>
+                        </a> : null}
                     </div>
                 </div>
             </div>
@@ -112,6 +116,9 @@ module.exports = cacheComponent(Navbar, 'common.navbar', props => {
     const { url_for, _p, __ } = helper;
     const { logo, title, navbar, widgets, search } = config;
     const darkLogo = getDarkLogo(config);
+
+    const logoLight = logo instanceof String ? logo : logo.light
+    const logoDark = logo instanceof String ? logo : logo.dark
 
     const hasTocWidget = Array.isArray(widgets) && widgets.find(widget => widget && widget.type === 'toc');
     const showToc = (config.toc === true || page.toc) && hasTocWidget && ['page', 'post'].includes(page.layout);
@@ -161,9 +168,9 @@ module.exports = cacheComponent(Navbar, 'common.navbar', props => {
     return {
         sticky,
         logo,
-        logoUrl: url_for(logo),
-        darkLogoUrl: darkLogo ? url_for(darkLogo) : null,
-        appearance: getLogoAppearance(config),
+        logoLightUrl: url_for(logoLight),
+        logoDarkUrl: url_for(logoDark),
+        logoAppearance: getLogoAppearance(config),
         showAppearanceToggle: getAppearance(config) === 'auto',
         appearanceTitle: __('navbar.appearance'),
         siteUrl: url_for('/'),

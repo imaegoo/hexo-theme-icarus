@@ -55,6 +55,7 @@ module.exports = class extends Component {
         // The first cover of a page is likely its largest image shown at first (LCP): load it before
         // the other images. The covers below it are only loaded when they are about to be scrolled to.
         const coverImage = cover ? <img class="fill" src={cover} alt={page.title || cover}
+            referrerpolicy="no-referrer"
             loading={lazyCover ? 'lazy' : null} decoding={lazyCover ? 'async' : null}
             fetchPriority={lazyCover ? null : 'high'} /> : null;
         const updateTime = article && article.update_time !== undefined ? article.update_time : true;
@@ -110,8 +111,8 @@ module.exports = class extends Component {
                                 })()}
                             </span> : null}
                             {/* Visitor counter */}
-                            {!index && plugins && plugins.busuanzi === true ? <span class="level-item" id="busuanzi_container_page_pv" dangerouslySetInnerHTML={{
-                                __html: _p('plugin.visit_count', '<span id="busuanzi_value_page_pv">0</span>')
+                            {!index ? <span id={url_for(page.link || page.path)} class="level-item leancloud_visitors" data-flag-title={page.title} dangerouslySetInnerHTML={{
+                                __html: '<i class="far fa-eye"></i>' + _p('plugin.visit_count', '&nbsp;&nbsp;<span id="twikoo_visitors"><i class="fa fa-spinner fa-spin"></i></span>')
                             }}></span> : null}
                             {/* Waline page view counter, which fills the element with the views of the page at
                                 its data-path: the path of the URL that the plugin counts, like the Waline comments */}
@@ -155,7 +156,7 @@ module.exports = class extends Component {
             {/* Donate button */}
             {!index ? <Donates config={config} helper={helper} /> : null}
             {/* Post navigation */}
-            {!index && (page.prev || page.next) ? <nav class="post-navigation mt-4 level is-mobile">
+            {!index && (page.prev || page.next) ? <div class="card"><nav class="post-navigation mt-4 level is-mobile card-content">
                 {page.prev ? <div class="level-start">
                     <a class="article-nav-prev level level-item link-muted" href={url_for(page.prev.path)}>
                         <i class="level-item fas fa-chevron-left" aria-hidden="true"></i>
@@ -168,7 +169,7 @@ module.exports = class extends Component {
                         <i class="level-item fas fa-chevron-right" aria-hidden="true"></i>
                     </a>
                 </div> : null}
-            </nav> : null}
+            </nav></div> : null}
             {/* Comment */}
             {!index ? <Comment config={config} page={page} helper={helper} /> : null}
         </Fragment>;

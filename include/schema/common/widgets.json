@@ -39,6 +39,12 @@
                 "$ref": "/widget/github_calendar.json"
             },
             {
+                "$ref": "/widget/twikoo_new.json"
+            },
+            {
+                "$ref": "/widget/weixin.json"
+            },
+            {
                 "$ref": "/widget/adsense.json"
             },
             {

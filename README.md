@@ -1,141 +1,353 @@
-<p align="center">
-<img height="48" src="https://ppoffice.github.io/hexo-theme-icarus/img/logo.svg" alt="Icarus">
-</p>
+## 🔷 提示 Tip
 
-<p align="center">
-<a href="https://www.npmjs.com/package/hexo-theme-icarus"><img src="https://img.shields.io/npm/v/hexo-theme-icarus" alt="npm version"></a>
-<a href="https://www.npmjs.com/package/hexo-theme-icarus"><img src="https://img.shields.io/npm/dm/hexo-theme-icarus" alt="npm downloads"></a>
-<a href="https://github.com/ppoffice/hexo-theme-icarus/actions/workflows/test.yml"><img src="https://github.com/ppoffice/hexo-theme-icarus/actions/workflows/test.yml/badge.svg" alt="Test"></a>
-<a href="https://github.com/ppoffice/hexo-theme-icarus/blob/master/LICENSE"><img src="https://img.shields.io/npm/l/hexo-theme-icarus" alt="License"></a>
-</p>
+> 本 Hexo 主题为 Icarus 个人魔改版，官方主题请移步[ppoffice/hexo-theme-icarus](https://github.com/ppoffice/hexo-theme-icarus)。<br>
+> This is an Hexo theme Icarus for personal use, the official one is [ppoffice/hexo-theme-icarus](https://github.com/ppoffice/hexo-theme-icarus).
 
-<p align="center">
-A simple, delicate, and modern theme for the static site generator <a href="https://hexo.io/">Hexo</a>.
-<br>
-<a href="https://ppoffice.github.io/hexo-theme-icarus/">Preview</a> ·
-<a href="https://ppoffice.github.io/hexo-theme-icarus/tags/Icarus-User-Guide/">Documentation</a> ·
-<a href="https://github.com/ppoffice/hexo-theme-icarus/discussions">Discussions</a> ·
-<a href="https://github.com/ppoffice/hexo-theme-icarus/blob/master/README.zh-CN.md">简体中文</a>
-</p>
+> 本魔改主题不提供文档（因为存在大量硬编码），代码可以随意参考，有使用上的疑问可在 [Issue](https://github.com/imaegoo/hexo-theme-icarus/issues) 中提问，也可[在博客中留言](https://www.imaegoo.com/messages/)。<br>
+> No documentations are provided, codes are free to use, if you have any question, please [open an issue](https://github.com/imaegoo/hexo-theme-icarus/issues) or [leave me a message](https://www.imaegoo.com/messages/).
 
-![Icarus](https://ppoffice.github.io/hexo-theme-icarus/gallery/readme/preview.png "Icarus Preview")
+## 🔷 用法 Usage
 
-## Quick Start
-
-For a published install, in the root directory of a Hexo site compatible with `^7.1.1 || ^8.0.0`:
-
-```shell
-npm install hexo-theme-icarus hexo-renderer-inferno
+```sh
+npm i -g hexo
+mkdir blog
+cd blog
+hexo init --no-clone
+git clone https://github.com/imaegoo/hexo-theme-icarus.git themes/icarus
 hexo config theme icarus
-hexo server
 ```
 
-Icarus creates `_config.icarus.yml`, with every option described, on the first run.
-See [Getting Started](https://ppoffice.github.io/hexo-theme-icarus/uncategorized/getting-started-with-icarus/)
-for requirements, source installs, and the distinction between published packages and the current development checkout.
+## 🔷 配置 Config
 
-## Three Variants
-
-One line in `_config.icarus.yml`, or in the front-matter of a single post, switches the whole look.
-
-<table>
-<tr>
-<td width="33%" valign="top">
-<img src="https://ppoffice.github.io/hexo-theme-icarus/gallery/readme/dark.png" alt="The default variant, half light and half dark">
-<p><b>Default</b> · <code>variant: default</code><br>
-The classic Icarus look in light, dark, or <code>appearance: auto</code>, which follows each visitor's system and adds a light/dark switch to the navbar.
-<a href="https://ppoffice.github.io/hexo-theme-icarus/uncategorized/dark-appearance/">Demo</a></p>
-</td>
-<td width="33%" valign="top">
-<img src="https://ppoffice.github.io/hexo-theme-icarus/gallery/readme/cyberpunk.png" alt="The Cyberpunk variant">
-<p><b>Cyberpunk</b> · <code>variant: cyberpunk</code><br>
-Always dark: neon colors, HUD panels with chamfered corners, scanlines, and its own code palette.
-<a href="https://ppoffice.github.io/hexo-theme-icarus/uncategorized/cyberpunk-theme-variant/">Demo</a></p>
-</td>
-<td width="33%" valign="top">
-<img src="https://ppoffice.github.io/hexo-theme-icarus/gallery/readme/m3e.png" alt="The Material 3 Expressive variant, half light and half dark">
-<p><b>Material 3 Expressive</b> · <code>variant: m3e</code><br>
-Tinted surfaces, rounded cards, and pill-shaped controls that change shape on hover and keyboard focus, with light and dark schemes.
-<a href="https://ppoffice.github.io/hexo-theme-icarus/uncategorized/material-3-expressive-theme-variant/">Demo</a></p>
-</td>
-</tr>
-</table>
-
-## Highlights
-
-<table>
-<tr>
-<td width="33%" valign="top">
-<img src="https://ppoffice.github.io/hexo-theme-icarus/gallery/readme/responsive.png" alt="Responsive layout on a desktop and a phone">
-<p><b>Responsive</b><br>
-One to three columns, navbar sub-menus that fold into a menu button, an optional sticky navbar, and a mobile table of contents.</p>
-</td>
-<td width="33%" valign="top">
-<img src="https://ppoffice.github.io/hexo-theme-icarus/gallery/readme/config.png" alt="Per-page configuration">
-<p><b>Configure per page</b><br>
-Set options site-wide, override them per layout in <code>_config.post.yml</code>, or per post in its front-matter.</p>
-</td>
-<td width="33%" valign="top">
-<img src="https://ppoffice.github.io/hexo-theme-icarus/gallery/readme/plugins.png" alt="Giscus comments, Insight search, gallery, sharing, donation buttons, MathJax and widgets">
-<p><b>50+ plugins built in</b><br>
-Comments, search, sharing, donations, analytics and widgets, ready to switch on in the config.</p>
-</td>
-</tr>
-</table>
-
-Also built in:
-
-- **Fast navigation**: PJAX page loading with scroll restoration on Back/Forward, and page prefetching on hover.
-- **Reading**: a reading progress bar, folded code blocks with a preview, and a notice on posts that have not been updated for a long time.
-- **Math and images**: KaTeX or MathJax 4, and lightGallery 3 with Justified Gallery.
-- **Privacy**: in `opt-in` mode, Cookie Consent loads the built-in analytics only after visitors allow them; Web Share shares without a third-party SDK.
-- **Accessible**: keyboard navigation, screen reader labels, `/` or Ctrl+K to search, and translations into 17 languages.
+以下是 iMaeGoo 自用配置，供您参考。
 
 <details>
-<summary><b>Supported integrations</b></summary>
+<summary>点击展开</summary>
 
-| Type | Integrations |
-|---|---|
-| [Comment](https://ppoffice.github.io/hexo-theme-icarus/categories/Plugins/Comment/) | Artalk, Beaudar, Changyan, Disqus, DisqusJS, Giscus, Gitalk 2 (preview), Isso, LiveRe, Twikoo, Utterances, Waline |
-| [Search](https://ppoffice.github.io/hexo-theme-icarus/categories/Plugins/Search/) | Algolia, Baidu, Google CSE, Insight (built-in) |
-| [Share](https://ppoffice.github.io/hexo-theme-icarus/categories/Plugins/Share/) | AddToAny, ShareThis, Web Share |
-| [Donate](https://ppoffice.github.io/hexo-theme-icarus/categories/Plugins/Donation/) | Afdian, Alipay, Buy Me a Coffee, Patreon, PayPal, WeChat Pay |
-| [Analytics](https://ppoffice.github.io/hexo-theme-icarus/Plugins/Analytics/icarus-user-guide-web-analytics-plugins/) | Baidu Statistics, Bing Webmaster, BuSuanZi, CNZZ (Umeng+), Google Analytics, Hotjar, Matomo, StatCounter, X (Twitter) Conversion Tracking, Umami, Waline page views |
-| [Widgets](https://ppoffice.github.io/hexo-theme-icarus/categories/Widgets/) | Profile, Table of Contents, Recent Posts, Archives, Categories, Tags, GitHub Contributions, Links, Google AdSense, follow.it |
-| [Others](https://ppoffice.github.io/hexo-theme-icarus/categories/Plugins/) | Back to Top, Cookie Consent, Gallery (lightGallery + Justified Gallery), KaTeX, MathJax 4, Browser Capability Notice, Page Loading Animations, PJAX, Page Prefetching, Progress Bar |
-
-Most integrations are provided by [hexo-component-inferno](https://github.com/ppoffice/hexo-component-inferno).
-
-</details>
-
-## Documentation
-
-[Getting Started](https://ppoffice.github.io/hexo-theme-icarus/uncategorized/getting-started-with-icarus/) ·
-[Configuring the Theme](https://ppoffice.github.io/hexo-theme-icarus/Configuration/icarus-user-guide-configuring-the-theme/) ·
-[Upgrade Guide](https://ppoffice.github.io/hexo-theme-icarus/uncategorized/upgrade-guide/) ·
-[FAQ](https://ppoffice.github.io/hexo-theme-icarus/uncategorized/faq/) ·
-[Demos](https://ppoffice.github.io/hexo-theme-icarus/tags/Demo/) ·
-[All Guides](https://ppoffice.github.io/hexo-theme-icarus/tags/Icarus-User-Guide/)
-
-## Contributing
-
-Bug reports, feature ideas, [translations](https://github.com/ppoffice/hexo-theme-icarus/tree/master/languages)
-and [tutorials](https://github.com/ppoffice/hexo-theme-icarus/new/site/source/_posts) are all welcome.
-Open an [issue](https://github.com/ppoffice/hexo-theme-icarus/issues/new/choose) or a pull request.
-
-Icarus is built with [Hexo](https://hexo.io/), [Inferno](https://infernojs.org/),
-[Stylus](https://stylus-lang.com/) and [Bulma](https://bulma.io/). To work on it:
-
-```shell
-npm ci
-npm run lint
-npm test            # unit and integration tests
-npm run test:e2e    # browser tests; run "npx playwright install chromium" once first
+```yml
+# Version of the configuration file
+version: 5.1.0
+# Icarus theme variant, can be "default" or "cyberpunk"
+variant: default
+# Path or URL to the website's logo
+logo:
+    light: /images/logo.png
+    dark: /images/logo-dark.png
+# Page metadata configurations
+head:
+    # URL or path to the website's icon
+    favicon: /favicon.ico
+    # Canonical URL of the current page
+    #canonical_url:
+    # Open Graph metadata
+    # https://hexo.io/docs/helpers.html#open-graph
+    #open_graph:
+        # Page title (og:title) (optional)
+        # You should leave this blank for most of the time
+        #title:
+        # Page type (og:type) (optional)
+        # You should leave this blank for most of the time
+        #type: blog
+        # Page URL (og:url) (optional)
+        # You should leave this blank for most of the time
+        #url:
+        # Page cover (og:image) (optional) Default to the Open Graph image or thumbnail of the page
+        # You should leave this blank for most of the time
+        #image:
+        # Site name (og:site_name) (optional)
+        # You should leave this blank for most of the time
+        #site_name:
+        # Page author (article:author) (optional)
+        # You should leave this blank for most of the time
+        #author:
+        # Page description (og:description) (optional)
+        # You should leave this blank for most of the time
+        #description:
+        # Twitter card type (twitter:card)
+        #twitter_card:
+        # Twitter ID (twitter:creator)
+        #twitter_id:
+        # Twitter ID (twitter:creator)
+        #twitter_site:
+        # Google+ profile link (deprecated)
+        #google_plus:
+        # Facebook admin ID
+        #fb_admins:
+        # Facebook App ID
+        #fb_app_id:
+    # Structured data of the page
+    # https://developers.google.com/search/docs/guides/intro-structured-data
+    structured_data:
+        # Page title (optional)
+        # You should leave this blank for most of the time
+        title:
+        # Page description (optional)
+        # You should leave this blank for most of the time
+        description:
+        # Page URL (optional)
+        # You should leave this blank for most of the time
+        url:
+        # Page author (article:author) (optional)
+        # You should leave this blank for most of the time
+        author:
+        # Page images (optional) Default to the Open Graph image or thumbnail of the page
+        # You should leave this blank for most of the time
+        image:
+    # Additional HTML meta tags in an array
+    meta:
+        # Meta tag specified in <attribute>=<value> style
+        # E.g., name=theme-color;content=#123456 => <meta name="theme-color" content="#123456">
+        - ''
+    # URL or path to the website's RSS atom.xml
+    rss: /atom.xml
+# Page top navigation bar configurations
+navbar:
+    # Naviagtion menu items
+    menu:
+        首页: /
+        时间轴: /archives/
+        分类: /categories/
+        标签: /tags/
+        网盘: 'https://imaegoo.azurewebsites.net'
+        留言板: /messages/
+        友情链接: /friends/
+        关于: /about/
+    # Links to be shown on the right of the navigation bar
+    links:
+        # Admin:
+        #     icon: fas fa-cog
+        #     url: 'https://admin.imaegoo.com'
+# Page footer configurations
+footer:
+    # Links to be shown on the right of the footer section
+    links:
+        Creative Commons:
+            icon: fab fa-creative-commons
+            url: 'https://creativecommons.org/'
+        Attribution 4.0 International:
+            icon: fab fa-creative-commons-by
+            url: 'https://creativecommons.org/licenses/by/4.0/deed.zh'
+    copyright: '<a href="https://beian.mps.gov.cn/#/query/webSearch?code=41010502005985" rel="noreferrer" target="_blank">豫公网安备41010502005985</a>&nbsp;&nbsp;<a href="https://beian.miit.gov.cn" target="_blank" rel="noreferrer noopener">豫ICP备18017229号</a>'
+# Article related configurations
+article:
+    # Code highlight settings
+    highlight:
+        # Code highlight themes
+        # https://github.com/highlightjs/highlight.js/tree/master/src/styles
+        theme: atom-one-light
+        # Show copy code button
+        clipboard: true
+        # Default folding status of the code blocks. Can be "", "folded", "unfolded"
+        fold: unfolded
+    # Whether to show thumbnail image for every article
+    thumbnail: true
+    # Whether to show estimated article reading time
+    readtime: true
+    # Whether to show updated time. For \"auto\", shows article update time only when page.updated is set and it is different from page.date
+    update_time: auto
+    # Article licensing block
+    licenses:
+        Creative Commons:
+            icon: fab fa-creative-commons
+            url: 'https://creativecommons.org/'
+        'CC BY 4.0': 'https://creativecommons.org/licenses/by/4.0/deed.zh'
+    # og_image
+    og_image: /images/og_image.png
+# Search plugin configurations
+# https://ppoffice.github.io/hexo-theme-icarus/categories/Plugins/Search/
+search:
+    type: insight
+    json: /content.json
+# Comment plugin configurations
+# https://ppoffice.github.io/hexo-theme-icarus/categories/Plugins/Comment/
+comment:
+    # Name of the comment plugin
+    type: twikoo
+    env_id: https://twikoo.imaegoo.com
+    js_url: /js/imaegoo/twikoo/1.6.31/twikoo.min.js
+    # type: utterances
+    # repo: imaegoo/imaegoo.github.io
+    # issue_term: pathname
+    # label: utterances
+    # theme: preferred-color-scheme
+# Donate plugin configurations
+donates:
+    # Alipay donate button configurations
+    -
+        type: alipay
+        # Alipay qrcode image URL
+        qrcode: '/images/alipay.jpg'
+    # Wechat donate button configurations
+    -
+        type: wechat
+        # Wechat qrcode image URL
+        qrcode: '/images/wechat.png'
+# Share plugin configurations
+# https://ppoffice.github.io/hexo-theme-icarus/categories/Plugins/Share/
+# Sidebar configurations.
+# Please be noted that a sidebar is only visible when it has at least one widget
+sidebar:
+    # Left sidebar configurations
+    left:
+        # Whether the sidebar sticks to the top when page scrolls
+        sticky: true
+    # Right sidebar configurations
+    right:
+        # Whether the sidebar sticks to the top when page scrolls
+        sticky: true
+# Sidebar widget configurations
+# http://ppoffice.github.io/hexo-theme-icarus/categories/Widgets/
+widgets:
+    # Profile widget configurations
+    -
+        # Where should the widget be placed, left sidebar or right sidebar
+        position: left
+        type: profile
+        # Author name
+        author: iMaeGoo
+        # Author title
+        author_title: 虹墨空间站
+        # Author's current location
+        location: Zhengzhou, China
+        # URL or path to the avatar image
+        avatar: /images/avatar.jpg
+        # Whether show the rounded avatar image
+        avatar_rounded: true
+        # Email address for the Gravatar
+        gravatar:
+        # URL or path for the follow button
+        follow_link: 'https://space.bilibili.com/4750943'
+        # Links to be shown on the bottom of the profile widget
+        social_links:
+            GitHub:
+                icon: fab fa-github
+                url: 'https://github.com/imaegoo'
+            QQ:
+                icon: fab fa-qq
+                url: 'https://jq.qq.com/?_wv=1027&k=2l9ZGIoL'
+            Mail:
+                icon: fas fa-envelope
+                url: 'mailto:hello@imaegoo.com'
+            RSS:
+                icon: fas fa-rss
+                url: '/atom.xml'
+    # Archives widget configurations
+    -
+        # Where should the widget be placed, left sidebar or right sidebar
+        position: left
+        type: archives
+        group_by: monthly
+        format: 'YYYY 年 M 月'
+    # Categories widget configurations
+    #-
+    #    # Where should the widget be placed, left sidebar or right sidebar
+    #    position: left
+    #    type: categories
+    # Tags widget configurations
+    #-
+    #    # Where should the widget be placed, left sidebar or right sidebar
+    #    position: left
+    #    type: tags
+    # Recommendation links widget configurations
+    #-
+    #    # Where should the widget be placed, left sidebar or right sidebar
+    #    position: left
+    #    type: links
+    #    # Names and URLs of the sites
+    #    links:
+    #        maemoの風船が！: 'https://maemo.cc'
+    #        米米的博客: 'https://zhangshuqiao.org'
+    #        辣椒の酱: 'https://removeif.github.io'
+    #        Sakitami的集装箱: 'https://blog.skihome.xyz'
+    #        明月逐人归: 'https://mingshan.fun'
+    #        宇宙湾: 'https://yuzhouwan.com'
+    #        Ray’s Blog: 'https://raycoder.me'
+    # Google AdSense unit configurations
+    #-
+    #    # Where should the widget be placed, left sidebar or right sidebar
+    #    position: left
+    #    type: adsense
+    #    # AdSense client ID
+    #    client_id: 'ca-pub-5716633754544549'
+    #    # AdSense AD unit ID
+    #    slot_id: '6035187824'
+    # Table of contents widget configurations
+    -
+        # Where should the widget be placed, left sidebar or right sidebar
+        position: right
+        type: toc
+    # Recent posts widget configurations
+    -
+        # Where should the widget be placed, left sidebar or right sidebar
+        position: right
+        type: recent_posts
+        limit: 5
+    # Twikoo new comment widget configurations
+    -
+        # Where should the widget be placed, left sidebar or right sidebar
+        position: right
+        type: twikoo_new
+        env_id: https://twikoo.imaegoo.com
+# Plugin configurations
+plugins:
+    # Enable page startup animations
+    animejs: false
+    # Show the "back to top" button
+    back_to_top: true
+    # netlify identity
+    netlify: false
+    # Baidu Analytics plugin settings
+    # https://tongji.baidu.com
+    baidu_analytics:
+        # Baidu Analytics tracking ID
+        tracking_id: # 4d5b97d11341c6f57b58fc622dc1ac38
+    # BuSuanZi site/page view counter
+    # https://busuanzi.ibruce.info
+    busuanzi: true
+    # Enable the lightGallery and Justified Gallery plugins
+    # https://ppoffice.github.io/hexo-theme-icarus/Plugins/General/gallery-plugin/
+    gallery: true
+    # Google Analytics plugin settings
+    # https://analytics.google.com
+    google_analytics:
+        # Google Analytics tracking ID
+        tracking_id: G-RCCCLYKRH5
+    # Hotjar user feedback plugin
+    # https://www.hotjar.com/
+    hotjar:
+        # Hotjar site id
+        site_id:
+    # Enable the KaTeX math typesetting supprot
+    # https://katex.org/
+    katex: false
+    # Enable the MathJax math typesetting support
+    # https://www.mathjax.org/
+    mathjax: false
+    # Enable the Outdated Browser plugin
+    # http://outdatedbrowser.com/
+    outdated_browser: false
+    # Show a progress bar at top of the page on page loading
+    progressbar: false
+    cookie_consent:
+        # 同意对话框类型。可以为"info"，"opt-in"，或"opt-out"
+        type: info
+        # 弹出框主题。可以为"block"，"edgeless"，或"classic"
+        theme: edgeless
+        # 是否使弹出框固定，不随页面滚动而滚动
+        static: false
+        # 弹出框在屏幕上的位置
+        position: bottom-right
+        # 你网站的Cookie协议的URL
+        policyLink: '/cookies/'
+# CDN provider settings
+# https://ppoffice.github.io/hexo-theme-icarus/Configuration/Theme/speed-up-your-site-with-custom-cdn/
+providers:
+    # Name or URL template of the JavaScript and/or stylesheet CDN provider
+    cdn: host
+    # Name or URL template of the webfont CDN provider
+    fontcdn: host
+    # Name or URL of the fontawesome icon font CDN provider
+    iconcdn: host
 ```
 
-The tests need Node.js 20.19 or later. See the
-[contributing guide](https://github.com/ppoffice/hexo-theme-icarus/blob/master/CONTRIBUTING.md) for code style and commit conventions.
-
-## License
-
-[MIT](https://github.com/ppoffice/hexo-theme-icarus/blob/master/LICENSE)
+</details>

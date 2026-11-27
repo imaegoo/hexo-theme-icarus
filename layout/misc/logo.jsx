@@ -1,23 +1,22 @@
 /**
- * The logo image of the navbar and the footer. With a dark logo (include/util/appearance.js),
- * it is shown instead of the logo for the "dark" appearance, and when the system color scheme
- * is dark for "auto".
+ * The logo image of the navbar and the footer.
+ *
+ * Adapted from the upstream component: this fork drives the light/dark logo switch with the
+ * `.logo-img` / `.logo-img-dark` classes toggled by source/css/night.styl and source/js/imaegoo/night.js,
+ * so both images are always rendered and CSS decides which one is visible. The `appearance` prop is
+ * kept for API compatibility with the upstream callers.
  */
 const { Component } = require('inferno');
 
 module.exports = class extends Component {
     render() {
-        const { src, darkSrc, appearance, alt } = this.props;
-        if (darkSrc && appearance === 'dark') {
-            return <img src={darkSrc} alt={alt} height="28" />;
+        const { src, darkSrc, alt } = this.props;
+        if (darkSrc) {
+            return [
+                <img class="logo-img" src={src} alt={alt} height="28" />,
+                <img class="logo-img-dark" src={darkSrc} alt={alt} height="28" />
+            ];
         }
-        const img = <img src={src} alt={alt} height="28" />;
-        if (darkSrc && appearance === 'auto') {
-            return <picture>
-                <source srcSet={darkSrc} media="(prefers-color-scheme: dark)" />
-                {img}
-            </picture>;
-        }
-        return img;
+        return <img src={src} alt={alt} height="28" />;
     }
 };

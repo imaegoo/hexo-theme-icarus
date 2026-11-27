@@ -51,6 +51,7 @@ if (document.readyState !== 'loading') {
 
         return <Fragment>
             <script src={cdn('jquery', '3.7.1', 'dist/jquery.min.js')}></script>
+            {config.comment?.js_url && <script src={config.comment.js_url}></script>}
             {clipboard && <script src={cdn('clipboard', '2.0.11', 'dist/clipboard.min.js')} defer></script>}
             <script dangerouslySetInnerHTML={{ __html: gallery }}></script>
             <script data-pjax dangerouslySetInnerHTML={{ __html: embeddedConfig }}></script>

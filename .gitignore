@@ -80,7 +80,6 @@ typings/
 
 # Nuxt.js build / generate output
 .nuxt
-dist
 
 # Gatsby files
 .cache/
@@ -117,6 +116,9 @@ yarn.lock
 *.ipr
 *.iws
 *.iml
+
+# npm packages
+!source/js/imaegoo/*
 
 # Test suite output (built fixture sites, Playwright reports)
 test/.tmp/

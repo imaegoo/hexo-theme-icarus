@@ -7,9 +7,9 @@ class Footer extends Component {
     render() {
         const {
             logo,
-            logoUrl,
-            darkLogoUrl,
-            appearance,
+            logoLightUrl,
+            logoDarkUrl,
+            logoAppearance,
             siteUrl,
             siteTitle,
             siteYear,
@@ -25,7 +25,7 @@ class Footer extends Component {
             if (logo.text) {
                 footerLogo = logo.text;
             } else {
-                footerLogo = <Logo src={logoUrl} darkSrc={darkLogoUrl} appearance={appearance} alt={siteTitle} />;
+                footerLogo = <Logo src={logoLightUrl} darkSrc={logoDarkUrl} appearance={logoAppearance} alt={siteTitle} />;
             }
         } else {
             footerLogo = siteTitle;
@@ -41,7 +41,7 @@ class Footer extends Component {
                         <p class="is-size-7">
                             <span dangerouslySetInnerHTML={{ __html: `&copy; ${siteYear} ${author || siteTitle}` }}></span>
                             &nbsp;&nbsp;Powered by <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a>&nbsp;&&nbsp;
-                            <a href="https://github.com/ppoffice/hexo-theme-icarus" target="_blank" rel="noopener">Icarus</a>
+                            <a href="https://github.com/imaegoo/hexo-theme-icarus" target="_blank" rel="noopener">Icarus</a>
                             {showVisitorCounter ? <br /> : null}
                             {showVisitorCounter ? <span id="busuanzi_container_site_uv"
                                 dangerouslySetInnerHTML={{ __html: visitorCounterTitle }}></span> : null}
@@ -72,6 +72,9 @@ module.exports = cacheComponent(Footer, 'common.footer', props => {
     const { logo, title, author, footer, plugins } = config;
     const darkLogo = getDarkLogo(config);
 
+    const logoLight = logo instanceof String ? logo : logo.light;
+    const logoDark = logo instanceof String ? logo : logo.dark;
+
     const links = {};
     if (footer && footer.links) {
         Object.keys(footer.links).forEach(name => {
@@ -85,9 +88,9 @@ module.exports = cacheComponent(Footer, 'common.footer', props => {
 
     return {
         logo,
-        logoUrl: url_for(logo),
-        darkLogoUrl: darkLogo ? url_for(darkLogo) : null,
-        appearance: getLogoAppearance(config),
+        logoLightUrl: url_for(logoLight),
+        logoDarkUrl: url_for(logoDark),
+        logoAppearance: getLogoAppearance(config),
         siteUrl: url_for('/'),
         siteTitle: title,
         siteYear: date(new Date(), 'YYYY'),

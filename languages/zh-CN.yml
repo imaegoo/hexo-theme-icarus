@@ -20,7 +20,7 @@ navbar:
     menu: '菜单'
     appearance: '切换深色模式'
 widget:
-    follow: '关注我'
+    follow: 'GitHub'
     recents: '最新文章'
     links: '链接'
     catalogue: '目录'
@@ -40,6 +40,7 @@ article:
     copy: '复制'
     copied: '已复制！'
     read_time: '%s读完'
+    edited: '编辑于'
     word_count:
         one: '大约%d个字'
         other: '大约%d个字'
@@ -61,10 +62,10 @@ donate:
 plugin:
     backtotop: '回到顶端'
     visit_count: '%s次访问'
-    visitor_count: '共%s个访客'
+    visitor_count: '总访问量&nbsp;<span id="busuanzi_value_site_pv">-</span>&nbsp;次&nbsp;&nbsp;总访客数&nbsp;<span id="busuanzi_value_site_uv">-</span>&nbsp;人'
     cookie_consent:
-      message: 此网站使用Cookie来改善您的体验。
-      dismiss: 知道了！
+      message: 此网站使用 Cookie，以启用评论系统和分析功能。
+      dismiss: 知道了
       allow: 允许使用Cookie
       deny: 拒绝
       link: 了解更多

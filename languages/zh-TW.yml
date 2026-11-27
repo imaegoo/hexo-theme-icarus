@@ -40,6 +40,7 @@ article:
     copy: '複製'
     copied: '已複製！'
     read_time: '%s讀完'
+    edited: '編輯于'
     word_count:
         one: '大約%d個字'
         other: '大約%d個字'
