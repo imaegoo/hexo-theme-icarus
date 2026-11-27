@@ -187,6 +187,20 @@ night()
         background-color: dark-primary-color
         border-color: dark-primary-color-hover
 
+    // message / notification (Bulma)
+    // Bulma 拿 $color-light 当底色、$color-dark 当正文色，深色模式下正文区会是一整块白底浅蓝字
+    // [class*="is-"] 是为了压过 .message.is-info .message-body 的选择器权重
+    .content .message[class*="is-"]
+        background-color: dark-primary-color
+        .message-body
+            color: dark-font-color
+            code,
+            pre
+                background-color: dark-primary-color-active
+    .content .notification[class*="is-"]
+        background-color: dark-primary-color
+        color: dark-font-color
+
     // table
     .content table thead td,
     .content table thead th
